@@ -1,8 +1,8 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# tt_um_umitanik_matmul5x5 — 5×5 Serial Matrix Multiplier
+# tt_um_umitanik_matmul3x3 — 3×3 Serial Matrix Multiplier
 
-A Tiny Tapeout project that computes `C = A · B` for two 5×5 matrices of
+A Tiny Tapeout project that computes `C = A · B` for two 3×3 matrices of
 unsigned 8-bit integers. Because the chip exposes only 24 user I/O bits,
 both matrices are loaded as a stream of bytes, the result is computed
 on-chip, and each 24-bit element of `C` is read back as three bytes.
@@ -27,15 +27,15 @@ on-chip, and each 24-bit element of `C` is read back as three bytes.
 ## Quick start
 
 1. Reset (`rst_n` low for a few clocks).
-2. Pulse `LOAD_EN` for each of the 25 bytes of `A` (row-major).
-3. Pulse `LOAD_EN` for each of the 25 bytes of `B`.
+2. Pulse `LOAD_EN` for each of the 9 bytes of `A` (row-major).
+3. Pulse `LOAD_EN` for each of the 9 bytes of `B`.
 4. Pulse `START`.
-5. For each of the 25 result elements: wait for `OUT_VALID`, read three
+5. For each of the 9 result elements: wait for `OUT_VALID`, read three
    bytes (MSB → LSB) on `uo[7:0]`, pulsing `READ_EN` between them.
-6. `DONE` goes high after the 75th byte is read.
+6. `DONE` goes high after the 27th byte is read.
 
 Result width is 24 bits per element (no overflow:
-`5 · 255 · 255 = 325 125 < 2^24`).
+`3 · 255 · 255 = 195 075 < 2^24`).
 
 ## Local simulation
 
