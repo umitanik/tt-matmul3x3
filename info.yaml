@@ -1,9 +1,9 @@
 # Tiny Tapeout project information
 project:
-  title:        "3x3 Serial Matrix Multiplier"
+  title:        "3x3 Serial Matrix Multiplier (4-bit)"
   author:       "Umit Anik"
   discord:      ""
-  description:  "Serial-load 3x3 unsigned 8-bit matrix multiplier with 24-bit output"
+  description:  "Serial-load 3x3 unsigned 4-bit matrix multiplier with 10-bit output (2 bytes)"
   language:     "Verilog"
   clock_hz:     50000000
 

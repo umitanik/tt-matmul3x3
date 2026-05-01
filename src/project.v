@@ -28,7 +28,7 @@ module tt_um_umitanik_matmul3x3 (
     matmul3x3_core core (
         .clk      (clk),
         .rst_n    (rst_n),
-        .data_in  (ui_in),
+        .data_in  (ui_in[3:0]),
         .load_en  (load_en),
         .start    (start),
         .read_en  (read_en),
@@ -42,6 +42,6 @@ module tt_um_umitanik_matmul3x3 (
     assign uio_out = {5'b00000, out_valid, done, busy};
     assign uio_oe  = 8'b00000111;
 
-    wire _unused = &{ena, uio_in[2:0], uio_in[7:6], 1'b0};
+    wire _unused = &{ena, uio_in[2:0], uio_in[7:6], ui_in[7:4], 1'b0};
 
 endmodule
